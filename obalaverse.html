@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link rel="shortcut icon" href="obala.png" />
+    <title>ObalaVerse - Choose Your Language</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+            --card-bg: #1e1e1e;
+            --accent-1: #e74c3c;
+            --accent-2: #27ae60;
+            --accent-3: #f39c12;
+            --shadow: rgba(0, 0, 0, 0.5);
+            --border: rgba(255, 255, 255, 0.1);
+            --obala-grid-color: rgba(255, 255, 255, 0.05);
+            --obala-glow-color: rgba(231, 76, 60, 0.2);
+            --obala-glow-color-light: rgba(39, 174, 96, 0.15); /* Added for light theme */
+        }
+
+        [data-theme="light"] {
+            --bg-primary: #f5f5f5;
+            --bg-secondary: #ffffff;
+            --text-primary: #1a1a1a;
+            --text-secondary: #666666;
+            --card-bg: #ffffff;
+            --shadow: rgba(0, 0, 0, 0.1);
+            --border: rgba(0, 0, 0, 0.1);
+            --obala-grid-color: rgba(0, 0, 0, 0.03);
+            --obala-glow-color: rgba(39, 174, 96, 0.1);
+            --obala-glow-color-light: rgba(231, 76, 60, 0.08);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            color: var(--text-primary);
+            transition: background 0.3s ease, color 0.3s ease;
+            position: relative;
+            overflow-x: hidden; /* Prevent horizontal scroll on small screens */
+            z-index: 1;
+        }
+
+        /* ObalaVerse Animated Background Effect */
+        body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Multiple radial gradients for a denser, more organic "verse" */
+            background-image:
+                radial-gradient(circle at 15% 25%, var(--obala-grid-color) 0%, transparent 15%),
+                radial-gradient(circle at 75% 85%, var(--obala-grid-color) 0%, transparent 10%),
+                radial-gradient(circle at 40% 60%, var(--obala-grid-color) 0%, transparent 12%),
+                radial-gradient(circle at 90% 10%, var(--obala-grid-color) 0%, transparent 8%),
+                radial-gradient(circle at 10% 90%, var(--obala-grid-color) 0%, transparent 7%);
+
+            /* Make background sizes responsive and varied */
+            background-size: 25vmin 25vmin, 30vmin 30vmin, 20vmin 20vmin, 35vmin 35vmin, 28vmin 28vmin;
+            background-repeat: repeat; /* Ensure it covers the whole screen */
+
+            animation: obalaVerseGrid 40s linear infinite,
+                       obalaVerseGlow 15s ease-in-out infinite alternate;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.8;
+            filter: blur(0.5px);
+        }
+
+        nav {
+            padding: 1.5rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            box-shadow: 0 2px 10px var(--shadow);
+            z-index: 10;
+            position: relative;
+        }
+
+        .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            text-decoration: none;
+            display: flex; /* Make logo a flex container to align image and text */
+            align-items: center; /* Vertically align image and text */
+            gap: 0.5rem; /* Space between image and text */
+        }
+
+        /* --- New style for the logo image --- */
+        .logo img {
+            height: 1.8rem; /* Adjust height as needed */
+            width: auto; /* Maintain aspect ratio */
+            vertical-align: middle; /* Align with text baseline */
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover img {
+            transform: rotate(10deg); /* Slight rotation on hover */
+        }
+        /* --- End new style for the logo image --- */
+
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            background: var(--bg-primary);
+            cursor: pointer;
+        }
+
+        .nav-link:hover {
+            background: var(--card-bg);
+            transform: translateY(-2px);
+        }
+
+        .theme-toggle {
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            color: var(--text-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .theme-toggle:hover {
+            transform: scale(1.05);
+            border-color: var(--text-secondary);
+        }
+
+        main {
+            flex: 1; /* Ensures main takes up available space */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 5%;
+            z-index: 2;
+            position: relative;
+            width: 100%; /* Ensure main takes full width for responsiveness */
+        }
+
+        .hero {
+            text-align: center;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, var(--accent-1), var(--accent-2), var(--accent-3));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* --- Updated .language-card styling for links --- */
+        .language-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: cardSlideUp 0.6s ease forwards;
+            
+            /* Remove default link styling for the entire card-link */
+            text-decoration: none !important; /* Force no underline */
+            color: var(--text-primary) !important; /* Ensure main text color */
+        }
+
+        /* Specifically target paragraph text within the card link */
+        .language-card p {
+            color: var(--text-secondary) !important; /* Ensure paragraph text retains secondary color */
+            text-decoration: none !important; /* Explicitly remove underline from paragraph */
+        }
+        /* --- End Updated .language-card styling --- */
+
+        .language-card:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+
+        .language-card:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+
+        .language-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        .language-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s ease;
+            z-index: 1;
+        }
+
+        .language-card:hover::before {
+            left: 100%;
+        }
+
+        .language-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px var(--shadow);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            display: block;
+            animation: bounce 2s ease-in-out infinite;
+            line-height: 1; /* Ensure icon doesn't take extra space and is not truncated */
+        }
+
+        .language-card:hover .card-icon {
+            animation: spin 0.6s ease;
+        }
+
+        .language-card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .twi-card h2 { color: var(--accent-1); }
+        .ewe-card h2 { color: var(--accent-2); }
+        .ga-card h2 { color: var(--accent-3); }
+
+        .twi-card:hover { border-top: 4px solid var(--accent-1); }
+        .ewe-card:hover { border-top: 4px solid var(--accent-2); }
+        .ga-card:hover { border-top: 4px solid var(--accent-3); }
+
+        footer {
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            text-align: center;
+            padding: 2rem 5%;
+            border-top: 1px solid var(--border);
+            z-index: 10;
+            position: relative;
+            width: 100%; /* Ensure footer takes full width */
+            flex-shrink: 0; /* Prevent footer from shrinking */
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .powered-by {
+            font-size: 0.85rem;
+            opacity: 0.8;
+            margin-top: 0.5rem;
+        }
+
+        /* Existing Keyframes */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        @keyframes cardSlideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        /* Updated Keyframes for ObalaVerse background animation */
+        @keyframes obalaVerseGrid {
+            0% { background-position: 0% 0%; }
+            100% { background-position: 200% 200%; } /* Animate to cover further distance */
+        }
+
+        @keyframes obalaVerseGlow {
+            0% { box-shadow: 0 0 100px var(--obala-glow-color) inset; }
+            50% { box-shadow: 0 0 150px var(--obala-glow-color-light) inset; } /* Use lighter accent here */
+            100% { box-shadow: 0 0 100px var(--obala-glow-color) inset; }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .cards-container {
+                grid-template-columns: 1fr; /* Single column on smaller screens */
+                gap: 1.5rem;
+            }
+            nav { padding: 1rem 3%; }
+            .logo { font-size: 1.2rem; }
+            .logo img {
+                height: 1.5rem; /* Adjust logo image size for mobile */
+            }
+            .nav-right { gap: 0.5rem; }
+            .nav-link { padding: 0.5rem 1rem; font-size: 0.9rem; }
+            main { padding: 2rem 3%; }
+            body::after {
+                background-size: 40vmin 40vmin, 50vmin 50vmin, 30vmin 30vmin, 60vmin 60vmin, 45vmin 45vmin;
+                animation: obalaVerseGrid 30s linear infinite, obalaVerseGlow 10s ease-in-out infinite alternate;
+            }
+            @keyframes obalaVerseGrid {
+                0% { background-position: 0% 0%; }
+                100% { background-position: 150% 150%; } /* Shorter range for smaller screens */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 1.8rem; }
+            .language-card { padding: 2rem 1.5rem; }
+            .theme-toggle { padding: 0.5rem; font-size: 1rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-left">
+            <a href="/" class="logo">
+                <img src="obb.png" alt="ObalaVerse Logo"> <!-- Placeholder image -->
+                ObalaVerse
+            </a>
+        </div>
+        <div class="nav-right">
+            <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                <span id="themeIcon">🌙</span>
+            </button>
+        </div>
+    </nav>
+
+    <main>
+        <div class="hero">
+            <h1>Welcome to ObalaVerse</h1>
+            <p>Choose your preferred language model to continue</p>
+        </div>
+
+        <div class="cards-container">
+            <a href="https://obala-twi-5hli.onrender.com/" class="language-card twi-card" data-language="twi">
+                <span class="card-icon">🗣️</span>
+                <h2>Akwaaba</h2>
+                <p>AI model trained for Twi speakers. Experience natural conversations in one of Ghana's most widely spoken languages.</p>
+            </a>
+
+            <a href="https://woezor.onrender.com/" class="language-card ewe-card" data-language="ewe">
+                <span class="card-icon">💬</span>
+                <h2>Woezor</h2>
+                <p>AI model trained for Ewe speakers. Engage with AI that understands the nuances of the Ewe language and culture.</p>
+            </a>
+
+            <a href="https://oobake-ai.onrender.com/" class="language-card ga-card" data-language="ga">
+                <span class="card-icon">🎯</span>
+                <h2>Obaake</h2>
+                <p>AI model trained for Ga speakers. Interact with AI powered by deep knowledge of Ga language and traditions.</p>
+            </a>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 ObalaVerse. All Rights Reserved.</p>
+        <p class="powered-by">Powered by WAIT Technologies</p>
+    </footer>
+
+    <script>
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+        html.setAttribute('data-theme', savedTheme);
+        updateThemeIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcon(newTheme);
+        });
+
+        function updateThemeIcon(theme) {
+            themeIcon.textContent = theme === 'dark' ? '☀️' : '🌙';
+        }
+
+        const cards = document.querySelectorAll('.language-card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function(event) {
+                event.preventDefault(); 
+                const language = this.getAttribute('data-language');
+                const href = this.getAttribute('href');
+                
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                    window.location.href = href; 
+                }, 200);
+                
+                console.log(`Selected language: ${language}`);
+            });
+
+            card.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+            });
+        });
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const hero = document.querySelector('.hero');
+            const cardsContainer = document.querySelector('.cards-container');
+        });
+    </script>
+</body>
+</html>
